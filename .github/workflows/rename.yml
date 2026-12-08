@@ -1,0 +1,22 @@
+name: Rename slayer.html to index.html
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename slayer.html to index.html
+        run: |
+          if [ -f slayer.html ]; then
+            mv -f slayer.html index.html
+            git add -A
+            git config user.name "thyagorbr-debug"
+            git config user.email "thyagorbr-debug@users.noreply.github.com"
+            git commit -m "Rename slayer.html to index.html"
+            git push
+          else
+            echo "slayer.html not found; nothing to do"
+          fi
